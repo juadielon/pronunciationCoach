@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+phonetics
+jellyfish
+python-levenshtein
