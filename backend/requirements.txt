@@ -3,3 +3,6 @@ uvicorn
 phonetics
 jellyfish
 python-levenshtein
+edge-tts
+pytest
+httpx
