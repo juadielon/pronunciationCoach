@@ -3,13 +3,13 @@
 A professional English pronunciation training application focused on the Australian accent.
 
 ## Features
-- 🎙️ **Real-time Speech Analysis**: Instant phonetic feedback on your pronunciation with Australian slang normalization.
+- 🎙️ **Real-time Speech Analysis**: Instant phonetic feedback on your pronunciation with Australian slang normalisation.
 - 🇦🇺 **Authentic Australian Neural Voices**: High-fidelity native Australian audio (`en-AU-NatashaNeural` & `en-AU-WilliamNeural`) powered by neural TTS with authentic slang pronunciation ("G'day", "arvo", "barbie").
 - 🐢 **Speed Control**: Toggle between standard speed (1.0x) and slow ear-training mode (0.75x).
 - 🎧 **Ear Training & Playback**: Side-by-side comparison between the teacher's native pronunciation and your recorded microphone voice.
 - 📖 **Curated Expressions & IPA Tips**: Australian slang, diphthong, and vowel guides with International Phonetic Alphabet (IPA) annotations.
 - 📊 **Progress Tracking**: Visual history of your last 10 attempts.
-- 🎨 **Modern Design**: Clean, responsive UI with sound-wave visualizations.
+- 🎨 **Modern Design**: Clean, responsive UI with sound-wave visualisations.
 
 ## Tech Stack
 - **Frontend**: React, TypeScript, Tailwind CSS, Vite, MediaRecorder API
@@ -75,7 +75,7 @@ The application will be available at:
 ## Running Unit Tests
 
 ### Backend Unit Tests (pytest)
-Runs API endpoint tests, Australian slang normalization tests, and phonetic code verification:
+Runs API endpoint tests, Australian slang normalisation tests, and phonetic code verification:
 ```bash
 docker-compose run --rm backend pytest
 ```

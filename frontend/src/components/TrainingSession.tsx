@@ -26,7 +26,7 @@ interface BackendVoice {
     description: string;
 }
 
-const CATEGORIZED_PHRASES: SuggestedPhrase[] = [
+const CATEGORISED_PHRASES: SuggestedPhrase[] = [
     {
         category: "Slang & Greetings",
         text: "G'day mate, how's it going?",
@@ -66,8 +66,8 @@ const CATEGORIZED_PHRASES: SuggestedPhrase[] = [
 ];
 
 export default function TrainingSession() {
-    const [referenceText, setReferenceText] = useState(CATEGORIZED_PHRASES[0].text);
-    const [activePhraseInfo, setActivePhraseInfo] = useState<SuggestedPhrase | null>(CATEGORIZED_PHRASES[0]);
+    const [referenceText, setReferenceText] = useState(CATEGORISED_PHRASES[0].text);
+    const [activePhraseInfo, setActivePhraseInfo] = useState<SuggestedPhrase | null>(CATEGORISED_PHRASES[0]);
     const [isListening, setIsListening] = useState(false);
     const [spokenText, setSpokenText] = useState("");
     const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -105,7 +105,7 @@ export default function TrainingSession() {
                 // Fallback already pre-populated
             });
 
-        // Initialize Speech Recognition
+        // Initialise Speech Recognition
         if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
             const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
             recognitionRef.current = new SpeechRecognition();
@@ -125,7 +125,7 @@ export default function TrainingSession() {
             recognitionRef.current.onresult = (event: any) => {
                 const transcript = event.results[0][0].transcript;
                 setSpokenText(transcript);
-                analyzePronunciation(transcript);
+                analysePronunciation(transcript);
             };
 
             recognitionRef.current.onerror = (event: any) => {
@@ -181,7 +181,7 @@ export default function TrainingSession() {
         }
     };
 
-    const analyzePronunciation = async (spoken: string) => {
+    const analysePronunciation = async (spoken: string) => {
         try {
             const response = await fetch('http://localhost:8000/api/analyze', {
                 method: 'POST',
@@ -328,7 +328,7 @@ export default function TrainingSession() {
                 <div className="space-y-4">
                     <div className="flex justify-between items-center">
                         <label className="block text-sm font-medium text-gray-500 uppercase tracking-widest">
-                            Phrase to Practice
+                            Phrase to Practise
                         </label>
                         <span className="text-xs text-gray-400 font-mono">
                             Type any custom sentence or pick below
@@ -387,7 +387,7 @@ export default function TrainingSession() {
                             Suggested Australian Expressions:
                         </div>
                         <div className="flex gap-2 overflow-x-auto pb-2">
-                            {CATEGORIZED_PHRASES.map((phrase, i) => (
+                            {CATEGORISED_PHRASES.map((phrase, i) => (
                                 <button
                                     key={i}
                                     onClick={() => selectPhrase(phrase)}
@@ -423,7 +423,7 @@ export default function TrainingSession() {
                             </svg>
                         )}
 
-                        {/* Visualizer Ring */}
+                        {/* Visualiser Ring */}
                         {isListening && (
                             <>
                                 <div className="absolute inset-0 rounded-full border-4 border-red-200 opacity-75 animate-ping"></div>
@@ -480,7 +480,7 @@ export default function TrainingSession() {
                         {/* Spoken Text transcript */}
                         {spokenText && (
                             <div className="text-sm text-gray-600 bg-white p-3 rounded-lg border border-gray-100">
-                                <span className="font-semibold text-gray-700">Speech Recognized: </span>
+                                <span className="font-semibold text-gray-700">Speech Recognised: </span>
                                 "{spokenText}"
                             </div>
                         )}

@@ -57,21 +57,21 @@ SLANG_CANONICAL_MAP = {
     "it's": "its",
 }
 
-class AnalyzeRequest(BaseModel):
+class AnalyseRequest(BaseModel):
     spoken_text: str
     reference_text: str
 
 def clean_text(text: str) -> str:
-    # Preserve words while stripping punctuation (handles g'day -> gday seamlessly)
+    # Preserve words whilst stripping punctuation (handles g'day -> gday seamlessly)
     cleaned = re.sub(r"[^\w\s]", "", text).lower().strip()
     return cleaned
 
-def normalize_slang(text: str) -> str:
-    normalized = text.lower()
+def normalise_slang(text: str) -> str:
+    normalised = text.lower()
     for phrase, canonical in SLANG_CANONICAL_MAP.items():
         pattern = r"\b" + re.escape(phrase) + r"\b"
-        normalized = re.sub(pattern, canonical, normalized)
-    return normalized
+        normalised = re.sub(pattern, canonical, normalised)
+    return normalised
 
 def get_phonetic_code(word: str) -> str:
     # Special Australian slang handling for Metaphone
@@ -123,16 +123,16 @@ async def generate_tts(
         raise HTTPException(status_code=500, detail=f"TTS generation failed: {str(e)}")
 
 @app.post("/api/analyze")
-def analyze_pronunciation(request: AnalyzeRequest):
-    # Normalize slang & colloquial forms before alignment
-    spoken_normalized = normalize_slang(clean_text(request.spoken_text))
-    reference_normalized = normalize_slang(clean_text(request.reference_text))
+def analyse_pronunciation(request: AnalyseRequest):
+    # Normalise slang & colloquial forms before alignment
+    spoken_normalised = normalise_slang(clean_text(request.spoken_text))
+    reference_normalised = normalise_slang(clean_text(request.reference_text))
 
-    if not spoken_normalized:
+    if not spoken_normalised:
         return {"score": 0, "diff": []}
 
-    spoken_words = spoken_normalized.split()
-    reference_words = reference_normalized.split()
+    spoken_words = spoken_normalised.split()
+    reference_words = reference_normalised.split()
 
     # Raw reference words for user display
     display_reference_words = clean_text(request.reference_text).split()
@@ -144,7 +144,7 @@ def analyze_pronunciation(request: AnalyzeRequest):
     phonetic_similarity = Levenshtein.ratio(spoken_phonetic, reference_phonetic)
     score = int(phonetic_similarity * 100)
 
-    # 2. Word-by-word diff for visualization
+    # 2. Word-by-word diff for visualising feedback
     diff = []
     matcher = difflib.SequenceMatcher(None, reference_words, spoken_words)
 
