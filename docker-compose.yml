@@ -13,7 +13,7 @@ services:
       - "80:5173"
     volumes:
       - ./frontend:/app
-      - /app/node_modules # Isolate node_modules in container (Option B)
+      - /app/node_modules # Isolate node_modules in container (Option 1)
     command: npm run dev -- --host
     depends_on:
       - backend

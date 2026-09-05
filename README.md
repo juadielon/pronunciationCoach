@@ -29,7 +29,7 @@ There are two ways to run the frontend, depending on your preference for keeping
 - **Cons**: Your host IDE (VS Code) will show red usage errors because it cannot see the libraries.
 - **How to use**: Keep the following line UNCOMMENTED in `docker-compose.yml`:
   ```yaml
-  - /app/node_modules # Isolate node_modules in container (Option B)
+  - /app/node_modules # Isolate node_modules in container (Option 1)
   ```
 
 **Option 2: IDE Support**
