@@ -85,6 +85,9 @@ export default function TrainingSession() {
     const [userAudioUrl, setUserAudioUrl] = useState<string | null>(null);
     const [isUserPlaying, setIsUserPlaying] = useState(false);
 
+    const referenceTextRef = useRef(referenceText);
+    referenceTextRef.current = referenceText;
+
     const recognitionRef = useRef<any>(null);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const audioChunksRef = useRef<Blob[]>([]);
@@ -182,13 +185,14 @@ export default function TrainingSession() {
     };
 
     const analysePronunciation = async (spoken: string) => {
+        const currentRef = referenceTextRef.current;
         try {
             const response = await fetch('http://localhost:8000/api/analyze', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     spoken_text: spoken,
-                    reference_text: referenceText
+                    reference_text: currentRef
                 })
             });
             const data = await response.json();
@@ -199,7 +203,7 @@ export default function TrainingSession() {
             history.push({
                 date: new Date().toISOString(),
                 score: data.score,
-                text: referenceText
+                text: currentRef
             });
             if (history.length > 10) history.shift();
             localStorage.setItem('pronunciation_history', JSON.stringify(history));

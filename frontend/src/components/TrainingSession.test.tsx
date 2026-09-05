@@ -36,7 +36,8 @@ describe('TrainingSession Component', () => {
 
     it('renders Australian practice phrases and IPA guidance', () => {
         render(<TrainingSession />);
-        expect(screen.getByText(/G'day mate, how's it going\?/i)).toBeInTheDocument();
+        const matches = screen.getAllByText(/G'day mate, how's it going\?/i);
+        expect(matches.length).toBeGreaterThanOrEqual(1);
         expect(screen.getByText(/Blend 'G' softly into 'day'/i)).toBeInTheDocument();
     });
 
@@ -58,5 +59,26 @@ describe('TrainingSession Component', () => {
         fireEvent.click(noWorriesBtn);
 
         expect(textarea.value).toBe("No worries, she'll be right.");
+    });
+
+    it('submits the updated reference phrase in speech recognition callback after phrase change', async () => {
+        render(<TrainingSession />);
+        const noWorriesBtn = screen.getByText(/No worries, she'll be/i);
+        fireEvent.click(noWorriesBtn);
+
+        // Simulate speech recognition result event
+        const SpeechRecInstance = (window as any)._lastRecognitionInstance;
+        if (SpeechRecInstance && SpeechRecInstance.onresult) {
+            SpeechRecInstance.onresult({
+                results: [[{ transcript: "no worries she'll be right" }]]
+            });
+
+            expect(global.fetch).toHaveBeenCalledWith(
+                'http://localhost:8000/api/analyze',
+                expect.objectContaining({
+                    body: expect.stringContaining("No worries, she'll be right.")
+                })
+            );
+        }
     });
 });

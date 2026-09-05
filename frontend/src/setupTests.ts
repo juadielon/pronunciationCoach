@@ -33,5 +33,8 @@ if (typeof window !== 'undefined') {
         onend = null;
         onresult = null;
         onerror = null;
+        constructor() {
+            (window as any)._lastRecognitionInstance = this;
+        }
     };
 }
